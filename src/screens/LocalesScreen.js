@@ -163,7 +163,7 @@ export default function LocalesScreen() {
   return (
     <Pantalla titulo="Locales Actuales">
       <Tarjeta>
-        <Seccion>Elegir Local</Seccion>
+        <Seccion>Elegir un Local</Seccion>
         <Plano valor={local} onChange={(id) => elegir(id)} />
         <Text style={{ fontFamily: fuentes.cuerpo, color: colores.negro, marginTop: 12 }}>
           Seleccionado: <Text style={{ fontFamily: fuentes.ui }}>{local || 'Ninguno'}</Text>
