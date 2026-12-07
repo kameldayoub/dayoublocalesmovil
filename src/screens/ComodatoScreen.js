@@ -58,7 +58,8 @@ export default function ComodatoScreen() {
   }
 
   return (
-    <Pantalla titulo="Crear Comodato de un local">
+    <Pantalla titulo="Crear Un Nuevo Contrato de Comodato">
+      
       <Tarjeta>
         <Seccion>Elegir Local</Seccion>
         <Text style={{ fontFamily: fuentes.cuerpo, color: colores.marron, marginBottom: 12 }}>

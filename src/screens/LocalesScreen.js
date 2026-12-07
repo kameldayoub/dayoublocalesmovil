@@ -161,7 +161,7 @@ export default function LocalesScreen() {
   }
 
   return (
-    <Pantalla titulo="Contratos por local">
+    <Pantalla titulo="Locales Actuales">
       <Tarjeta>
         <Seccion>Elegir Local</Seccion>
         <Plano valor={local} onChange={(id) => elegir(id)} />

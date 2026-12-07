@@ -7,9 +7,9 @@ export const PLANTAS = [
     tipo: 'comercial',
     nombre: 'Planta 1',
     locales: [
-      { id: 'Local 1' },
+      { id: 'Local 8' },
       { id: 'Local 2', doble: true },
-      { id: 'Local 3' },
+      { id: 'Local 9' },
       { id: 'Local 4', esquina: true }
     ]
   },
@@ -17,12 +17,12 @@ export const PLANTAS = [
     piso: 2,
     tipo: 'residencial',
     nombre: 'Planta 2',
-    locales: [clausurado('Local 5'), { id: 'Local 6' }, { id: 'Local 7' }, { id: 'Local 8' }, { id: 'Local 9' }]
+    locales: [{ id: 'Local 1' }, { id: 'Local 2' }, { id: 'Local 3' }, { id: 'Local 4' }, clausurado('Local 5')]
   },
   {
     piso: 3,
     tipo: 'residencial',
     nombre: 'Planta 3',
-    locales: ['Local 10', 'Local 11', 'Local 12', 'Local 13', 'Local 14'].map(clausurado)
+    locales: ['Local 1', 'Local 2', 'Local 3', 'Local 4', 'Local 5'].map(clausurado)
   }
 ];

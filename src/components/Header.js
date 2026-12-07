@@ -25,5 +25,5 @@ const estilos = StyleSheet.create({
     shadowRadius: 8,
     elevation: 6
   },
-  logo: { height: 58, width: 120 }
+  logo: { height: 80, width: 120 }
 });
