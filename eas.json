@@ -1,11 +1,6 @@
 {
   "build": {
-    "preview": {
-      "android": {
-        "buildType": "apk"
-      },
-      "channel": "preview"
-    },
+    "preview": { "distribution": "internal", "channel": "preview" },
     "production": {
       "android": {
         "buildType": "app-bundle"
