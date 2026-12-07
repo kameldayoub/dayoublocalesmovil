@@ -1,15 +1,31 @@
-export const COLORS = {
-  bg: '#F7F5F0',
-  card: '#FFFFFF',
-  primary: '#1E2A38',
-  accent: '#B58E4C',
-  text: '#1F242B',
-  muted: '#6B7280',
-  border: '#DDD6C9',
-  danger: '#B91C1C',
-  dangerBg: '#FEE2E2',
-  success: '#166534',
-  successBg: '#DCFCE7',
-  disabledBg: '#E5E7EB',
-  disabledText: '#9CA3AF',
+export const colores = {
+  bordo: '#7A303C',
+  terracota: '#8A4939',
+  beige: '#C29A6D',
+  marron: '#492E27',
+  negro: '#302622',
+  claro: '#F0E1C9',
+  superficie: '#F0E1C9',
+  campo: '#FAF3E6',
+  error: '#A3262A',
+  libre: '#3F7D4E'
+};
+
+export const fuentes = {
+  titulo: 'Cinzel_600SemiBold',
+  tituloFuerte: 'Cinzel_700Bold',
+  cuerpo: 'Lora_400Regular',
+  cuerpoCursiva: 'Lora_400Regular_Italic',
+  ui: 'Montserrat_600SemiBold',
+  uiMedio: 'Montserrat_500Medium'
+};
+
+export const radio = 8;
+
+export const sombra = {
+  shadowColor: colores.negro,
+  shadowOffset: { width: 0, height: 6 },
+  shadowOpacity: 0.16,
+  shadowRadius: 12,
+  elevation: 5
 };
