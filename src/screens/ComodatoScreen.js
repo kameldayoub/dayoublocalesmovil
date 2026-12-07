@@ -63,7 +63,7 @@ export default function ComodatoScreen() {
       <Tarjeta>
         <Seccion>Elegir Local</Seccion>
         <Text style={{ fontFamily: fuentes.cuerpo, color: colores.marron, marginBottom: 12 }}>
-          Elegí la planta y tocá una unidad del plano para seleccionarla:
+          Elegí la planta y tocá una unidad del plano para seleccionarla: 
         </Text>
         <Plano
           valor={seleccion.local}
