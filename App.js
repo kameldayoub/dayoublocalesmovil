@@ -7,6 +7,7 @@ import { Lora_400Regular, Lora_400Regular_Italic } from '@expo-google-fonts/lora
 import { Montserrat_500Medium, Montserrat_600SemiBold } from '@expo-google-fonts/montserrat';
 
 import { AuthProvider } from './src/auth';
+import useActualizaciones from './src/useActualizaciones';
 import Header from './src/components/Header';
 import BarraTabs from './src/components/BarraTabs';
 import LocalesScreen from './src/screens/LocalesScreen';
@@ -22,6 +23,7 @@ const PANTALLAS = {
 
 export default function App() {
   const [tab, setTab] = useState('locales');
+  useActualizaciones();
   const [fuentesListas] = useFonts({
     Cinzel_600SemiBold,
     Cinzel_700Bold,
