@@ -8,6 +8,7 @@ import { Montserrat_500Medium, Montserrat_600SemiBold } from '@expo-google-fonts
 
 import { AuthProvider } from './src/auth';
 import useActualizaciones from './src/useActualizaciones';
+import RegistrarNotificaciones from './src/components/RegistrarNotificaciones';
 import Header from './src/components/Header';
 import BarraTabs from './src/components/BarraTabs';
 import LocalesScreen from './src/screens/LocalesScreen';
@@ -44,6 +45,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
+        <RegistrarNotificaciones />
         <View style={estilos.raiz}>
           <StatusBar style="light" />
           <Header />

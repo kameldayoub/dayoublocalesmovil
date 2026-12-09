@@ -64,7 +64,7 @@ function ContratoCard({ titulo, filas, contrato }) {
       {filas.map(([nombre, valor]) => (
         <Fila key={nombre} nombre={nombre} valor={valor} />
       ))}
-      <Boton texto="Ver PDF" onPress={ver} cargando={cargando} style={{ marginTop: 10 }} />
+      <Boton texto="Ver PDF" onPress={ver} cargando={cargando} style={{ marginTop: 10, color: colores.negro }} />
       <Mensaje>{error}</Mensaje>
     </View>
   );
@@ -93,7 +93,7 @@ const nombreCompleto = (c) => `${c.apellido} ${c.nombre}`.toUpperCase();
 function Resultado({ estado }) {
   const nota = { fontFamily: fuentes.cuerpoCursiva, color: colores.marron, marginTop: 12 };
 
-  if (!estado) return <Text style={nota}>Tocá un local del plano para ver sus contratos.</Text>;
+  if (!estado) return <Text style={nota}>Tocá un local o departamento del plano para ver sus contratos.</Text>;
   if (estado.cargando) return <Text style={nota}>Consultando...</Text>;
   if (estado.error) return <Mensaje>{estado.error}</Mensaje>;
 
@@ -135,7 +135,7 @@ function Resultado({ estado }) {
           ]}
         />
       ) : (
-        <Text style={nota}>Todavía no hay un comodato de desocupación cargado para este local.</Text>
+        <Text style={nota}>Todavía no hay un comodato de desocupación cargado para esta unidad.</Text>
       )}
     </View>
   );
@@ -163,7 +163,7 @@ export default function LocalesScreen() {
   return (
     <Pantalla titulo="Locales Actuales">
       <Tarjeta>
-        <Seccion>Elegir Local</Seccion>
+        <Seccion>Elegir Local o Departamento</Seccion>
         <Plano valor={local} onChange={(id) => elegir(id)} />
         <Text style={{ fontFamily: fuentes.cuerpo, color: colores.negro, marginTop: 12 }}>
           Seleccionado: <Text style={{ fontFamily: fuentes.ui }}>{local || 'Ninguno'}</Text>

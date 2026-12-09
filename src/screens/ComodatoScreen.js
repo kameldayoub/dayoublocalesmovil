@@ -28,7 +28,7 @@ export default function ComodatoScreen() {
     setError('');
     setResultado(null);
 
-    if (!seleccion.local) return setError('Seleccioná un local del plano antes de continuar.');
+    if (!seleccion.local) return setError('Seleccioná un local o departamento del plano antes de continuar.');
     const faltante = validarPersona(persona);
     if (faltante) return setError(faltante);
     if (!inicio || !fin) return setError('Elegí la fecha de inicio y la de finalización.');
@@ -61,7 +61,7 @@ export default function ComodatoScreen() {
     <Pantalla titulo="Crear Un Nuevo Contrato de Comodato">
       
       <Tarjeta>
-        <Seccion>Elegir Local</Seccion>
+        <Seccion>Elegir Local o Departamento</Seccion>
         <Text style={{ fontFamily: fuentes.cuerpo, color: colores.marron, marginBottom: 12 }}>
           Elegí la planta y tocá una unidad del plano para seleccionarla:
         </Text>

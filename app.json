@@ -3,7 +3,7 @@
     "name": "Dayoub Locales",
     "slug": "dayoublocales",
     "icon": "./assets/icon.png",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "android": {
@@ -21,7 +21,14 @@
     },
     "plugins": [
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#8A4939",
+          "defaultChannel": "vencimientos"
+        }
+      ]
     ],
     "extra": {
       "eas": {

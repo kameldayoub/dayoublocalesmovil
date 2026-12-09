@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colores, fuentes, radio, sombra } from '../theme';
 
@@ -33,25 +33,37 @@ export function Mensaje({ tipo = 'error', children }) {
 }
 
 export function Boton({ texto, onPress, cargando, deshabilitado, secundario, style }) {
+  const [presionado, setPresionado] = useState(false);
   const inactivo = cargando || deshabilitado;
+
+  // El color de fondo va en la View de afuera (estilo fijo, sin funciones) para que siempre se vea.
+  const fondoPresionado = secundario ? '#ECDCC7' : colores.terracota;
+
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={inactivo}
-      style={({ pressed }) => [
+    <View
+      style={[
         estilos.boton,
         secundario && estilos.botonSecundario,
-        pressed && { backgroundColor: colores.terracota },
+        presionado && !inactivo && { backgroundColor: fondoPresionado },
         inactivo && { opacity: 0.6 },
         style
       ]}
     >
-      {cargando ? (
-        <ActivityIndicator color={colores.claro} />
-      ) : (
-        <Text style={[estilos.botonTexto, secundario && { color: colores.marron }]}>{texto}</Text>
-      )}
-    </Pressable>
+      <Pressable
+        onPress={onPress}
+        onPressIn={() => setPresionado(true)}
+        onPressOut={() => setPresionado(false)}
+        disabled={inactivo}
+        android_ripple={{ color: 'rgba(240,225,201,0.25)' }}
+        style={estilos.botonToque}
+      >
+        {cargando ? (
+          <ActivityIndicator color={secundario ? colores.bordo : colores.claro} />
+        ) : (
+          <Text style={[estilos.botonTexto, secundario && { color: colores.marron }]}>{texto}</Text>
+        )}
+      </Pressable>
+    </View>
   );
 }
 
@@ -147,12 +159,15 @@ const estilos = StyleSheet.create({
   boton: {
     backgroundColor: colores.bordo,
     borderRadius: radio,
+    marginTop: 4,
+    ...sombra
+  },
+  botonToque: {
     paddingVertical: 15,
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 4,
-    ...sombra
+    borderRadius: radio
   },
   botonSecundario: { backgroundColor: colores.campo, borderWidth: 1.5, borderColor: colores.beige },
   botonTexto: {

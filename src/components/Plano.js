@@ -47,7 +47,7 @@ function BotonLocal({ local, activo, radioEsquina, onPress }) {
           cerrado && { color: 'rgba(48,38,34,0.5)' }
         ]}
       >
-        {local.id}
+        {local.etiqueta || local.id}
       </Text>
       {cerrado && <Text style={estilos.cerradoTexto}>Clausurado</Text>}
     </Pressable>
