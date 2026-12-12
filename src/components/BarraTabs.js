@@ -88,9 +88,9 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     paddingTop: 8,
     paddingHorizontal: 4,
-    backgroundColor: colores.terracota,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20
+    backgroundColor: colores.oscuro,
+    borderTopWidth: 1,
+    borderTopColor: colores.beige
   },
   fila: {
     flex: 1,
@@ -99,12 +99,11 @@ const estilos = StyleSheet.create({
   },
   tab: {
     flex: 1,
-    minHeight: 90,
+    minHeight: 64,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 10,
-    borderRadius: 20,
-    backgroundColor: colores.claro
+    borderRadius: 16
   },
   tabActiva: { backgroundColor: colores.bordo },
   mascaraBordo: {
@@ -112,7 +111,9 @@ const estilos = StyleSheet.create({
     top: 0,
     bottom: 0,
     left: 0,
-    borderRadius: 20,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E6C9A5',
     backgroundColor: colores.bordo,
     overflow: 'hidden'
   },
@@ -122,7 +123,7 @@ const estilos = StyleSheet.create({
   },
   tabFantasma: {
     flex: 1,
-    minHeight: 90,
+    minHeight: 64,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 10
@@ -132,6 +133,6 @@ const estilos = StyleSheet.create({
     fontSize: 14,
     lineHeight: 19,
     textAlign: 'center',
-    color: colores.negro
+    color: colores.claro
   }
 });

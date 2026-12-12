@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import Pantalla from '../components/Pantalla';
+import { PLANTAS } from '../data/locales';
 import Plano from '../components/Plano';
 import { Boton, Mensaje, Seccion, Tarjeta } from '../components/ui';
 import { useAuth } from '../auth';
@@ -147,12 +148,25 @@ export default function LocalesScreen() {
   const [estado, setEstado] = useState(null);
   const ultimaConsulta = useRef(0);
 
+  // En esta pantalla libre/ocupado sale de la base de datos
+  const [estados, setEstados] = useState({ 'Local 9': 'mantenimiento' });
+  const anotar = (id, datos) =>
+    id !== 'Local 9' && setEstados((previos) => ({ ...previos, [id]: datos.estado === 'ocupado' ? 'ocupado' : 'disponible' }));
+
+  useEffect(() => {
+    if (!clave) return;
+    PLANTAS.flatMap((p) => p.locales)
+      .filter((l) => !l.clausurado)
+      .forEach((l) => contratosPorLocal(l.id, clave).then((datos) => anotar(l.id, datos)).catch(() => {}));
+  }, [clave]);
+
   async function elegir(id) {
     setLocal(id);
     const numero = ++ultimaConsulta.current;
     setEstado({ cargando: true });
     try {
       const datos = await contratosPorLocal(id, clave);
+      anotar(id, datos);
       if (numero === ultimaConsulta.current) setEstado({ datos });
     } catch (e) {
       if (e.sinAcceso) return salir();
@@ -164,7 +178,7 @@ export default function LocalesScreen() {
     <Pantalla titulo="Locales Actuales">
       <Tarjeta>
         <Seccion>Elegir Local o Departamento</Seccion>
-        <Plano valor={local} onChange={(id) => elegir(id)} />
+        <Plano estados={estados} valor={local} onChange={(id) => elegir(id)} />
         <Text style={{ fontFamily: fuentes.cuerpo, color: colores.negro, marginTop: 12 }}>
           Seleccionado: <Text style={{ fontFamily: fuentes.ui }}>{local || 'Ninguno'}</Text>
         </Text>

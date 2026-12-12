@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Image, ScrollView, View } from 'react-native';
 import { Titulo } from './ui';
 import AccesoCard from './AccesoCard';
 import { useAuth } from '../auth';
@@ -18,6 +18,12 @@ export default function Pantalla({ titulo, children }) {
   }
 
   return (
+    <View style={{ flex: 1 }}>
+    <Image
+      source={require('../../assets/maceta-realista.webp')}
+      resizeMode="contain"
+      style={{ position: 'absolute', top: 0, right: -60, width: 280, height: 300, opacity: 0.22 }}
+    />
     <ScrollView
       contentContainerStyle={{ padding: 18, paddingBottom: 32 }}
       keyboardShouldPersistTaps="handled"
@@ -25,5 +31,6 @@ export default function Pantalla({ titulo, children }) {
       <Titulo>{clave ? titulo : 'Bienvenido a Dayoub Locales'}</Titulo>
       {clave ? children : <AccesoCard />}
     </ScrollView>
+    </View>
   );
 }

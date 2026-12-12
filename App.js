@@ -36,7 +36,7 @@ export default function App() {
 
   if (!fuentesListas) {
     return (
-      <View style={[estilos.raiz, { justifyContent: 'center', backgroundColor: colores.terracota }]}>
+      <View style={[estilos.raiz, { justifyContent: 'center', backgroundColor: colores.oscuro }]}>
         <ActivityIndicator color={colores.claro} size="large" />
       </View>
     );
@@ -65,5 +65,5 @@ export default function App() {
 }
 
 const estilos = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: colores.beige }
+  raiz: { flex: 1, backgroundColor: colores.fondo }
 });

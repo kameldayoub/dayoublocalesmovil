@@ -1,12 +1,14 @@
 export const colores = {
   bordo: '#7A303C',
-  terracota: '#8A4939',
+  terracota: '#98472F',
   beige: '#C29A6D',
   marron: '#492E27',
   negro: '#302622',
-  claro: '#F0E1C9',
-  superficie: '#F0E1C9',
-  campo: '#FAF3E6',
+  claro: '#F7EAD8',
+  superficie: '#FBF1E2',
+  campo: '#FFF9EF',
+  fondo: '#F2E0C7',
+  oscuro: '#3B211B',
   error: '#A3262A',
   libre: '#3F7D4E'
 };
@@ -20,7 +22,7 @@ export const fuentes = {
   uiMedio: 'Montserrat_500Medium'
 };
 
-export const radio = 8;
+export const radio = 12;
 
 export const sombra = {
   shadowColor: colores.negro,

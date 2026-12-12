@@ -116,8 +116,8 @@ const estilos = StyleSheet.create({
   tituloLinea: { width: 70, height: 2, backgroundColor: colores.bordo, marginTop: 14 },
   tarjeta: {
     backgroundColor: colores.superficie,
-    borderRadius: radio,
-    borderTopWidth: 4,
+    borderRadius: 17,
+    borderTopWidth: 3,
     borderTopColor: colores.bordo,
     borderWidth: 1,
     borderColor: 'rgba(73,46,39,0.25)',
@@ -158,6 +158,8 @@ const estilos = StyleSheet.create({
   },
   boton: {
     backgroundColor: colores.bordo,
+    borderWidth: 1,
+    borderColor: '#E6C9A5',
     borderRadius: radio,
     marginTop: 4,
     ...sombra

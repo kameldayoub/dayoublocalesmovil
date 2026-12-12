@@ -7,16 +7,16 @@ export default function Header() {
   const insets = useSafeAreaInsets();
   return (
     <View style={[estilos.cabecera, { paddingTop: insets.top + 8 }]}>
-      <Image source={require('../../assets/logo.png')} style={estilos.logo} resizeMode="contain" />
+      <Image source={require('../../assets/DayoubLogoTexto.png')} style={estilos.logo} resizeMode="contain" />
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   cabecera: {
-    backgroundColor: colores.terracota,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    backgroundColor: colores.oscuro,
+    borderBottomWidth: 1,
+    borderBottomColor: colores.beige,
     alignItems: 'center',
     paddingBottom: 12,
     shadowColor: colores.negro,
@@ -25,5 +25,5 @@ const estilos = StyleSheet.create({
     shadowRadius: 8,
     elevation: 6
   },
-  logo: { height: 80, width: 120 }
+  logo: { height: 58, width: 210 }
 });
